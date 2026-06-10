@@ -8,7 +8,7 @@ app.use(cors());
 app.use(express.json());
 
 let messages = [
-  { id: 1, text: "¡Hola desde la API! 👋", author: "Sistema", timestamp: new Date().toISOString() }
+  { id: 1, text: "Hola desde la API", author: "Sistema", timestamp: new Date().toISOString() }
 ];
 let nextId = 2;
 
@@ -37,5 +37,5 @@ app.get('/api/health', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`✅ API activa en el puerto ${PORT}`);
+  console.log('API activa en el puerto ' + PORT);
 });

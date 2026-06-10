@@ -3,27 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Docker Demo — Tablero de Mensajes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <title>Tablero de Mensajes</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --bg: #0d0d0d;
-      --surface: #161616;
-      --border: #2a2a2a;
-      --accent: #e8ff47;
-      --accent2: #47c8ff;
-      --text: #f0f0f0;
-      --muted: #666;
-      --danger: #ff5555;
-    }
-
     body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Syne', sans-serif;
+      background: #0d0d0d;
+      color: #f0f0f0;
+      font-family: sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -31,249 +18,125 @@
       padding: 40px 20px 80px;
     }
 
-    
-    header {
-      width: 100%;
-      max-width: 720px;
-      margin-bottom: 40px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .logo-tag {
-      font-family: 'DM Mono', monospace;
-      font-size: 11px;
-      color: var(--accent);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
     h1 {
-      font-size: clamp(28px, 5vw, 48px);
+      font-size: 32px;
       font-weight: 800;
-      line-height: 1;
-      letter-spacing: -1px;
-    }
-
-    h1 span { color: var(--accent); }
-
-    
-    #status-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 100px;
-      font-family: 'DM Mono', monospace;
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    #status-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--muted);
-      transition: background 0.3s;
-    }
-
-    #status-dot.online { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
-    #status-dot.offline { background: var(--danger); }
-
-    
-    .compose {
-      width: 100%;
-      max-width: 720px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
       margin-bottom: 32px;
     }
 
-    .compose-title {
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent2);
-      font-family: 'DM Mono', monospace;
-      margin-bottom: 16px;
-    }
-
-    .compose-row {
+    .compose {
+      width: 100%;
+      max-width: 720px;
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
       display: flex;
       gap: 12px;
-      margin-bottom: 12px;
     }
 
-    input, textarea {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text);
-      font-family: 'DM Mono', monospace;
+    input {
+      background: #0d0d0d;
+      border: 1px solid #2a2a2a;
+      border-radius: 8px;
+      color: #f0f0f0;
       font-size: 14px;
-      padding: 12px 16px;
-      width: 100%;
+      padding: 10px 14px;
       outline: none;
       transition: border-color 0.2s;
-      resize: none;
     }
 
-    input:focus, textarea:focus { border-color: var(--accent2); }
-    input::placeholder, textarea::placeholder { color: var(--muted); }
+    input:focus { border-color: #47c8ff; }
+    input::placeholder { color: #666; }
+    #author-input { width: 180px; flex-shrink: 0; }
+    #text-input { flex: 1; }
 
-    #author-input { max-width: 200px; }
-
-    .send-btn {
-      background: var(--accent);
+    button {
+      background: #e8ff47;
       color: #000;
       border: none;
-      border-radius: 10px;
-      padding: 12px 24px;
-      font-family: 'Syne', sans-serif;
+      border-radius: 8px;
+      padding: 10px 20px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      letter-spacing: 1px;
       white-space: nowrap;
-      transition: opacity 0.15s, transform 0.1s;
     }
 
-    .send-btn:hover { opacity: 0.85; transform: translateY(-1px); }
-    .send-btn:active { transform: translateY(0); }
-
-    
-    .messages-header {
-      width: 100%;
-      max-width: 720px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .messages-label {
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
-    }
-
-    #msg-count {
-      background: var(--border);
-      color: var(--accent);
-      border-radius: 100px;
-      padding: 2px 10px;
-      font-family: 'DM Mono', monospace;
-      font-size: 12px;
-    }
+    button:hover { opacity: 0.85; }
 
     #message-list {
       width: 100%;
       max-width: 720px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .msg-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px 20px;
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      animation: slideIn 0.3s ease both;
-    }
-
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
     }
 
     .msg-body { flex: 1; }
 
-    .msg-meta {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
     .msg-author {
       font-size: 13px;
       font-weight: 600;
-      color: var(--accent2);
+      color: #47c8ff;
+      margin-bottom: 4px;
     }
 
     .msg-time {
-      font-family: 'DM Mono', monospace;
       font-size: 11px;
-      color: var(--muted);
+      color: #666;
+      margin-left: 10px;
     }
 
     .msg-text {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.5;
-      color: var(--text);
     }
 
     .delete-btn {
       background: none;
       border: none;
-      color: var(--muted);
+      color: #666;
       cursor: pointer;
-      font-size: 16px;
-      padding: 4px;
-      border-radius: 6px;
-      transition: color 0.2s;
-      line-height: 1;
+      font-size: 14px;
+      padding: 2px 6px;
+      border-radius: 4px;
     }
 
-    .delete-btn:hover { color: var(--danger); }
+    .delete-btn:hover { color: #ff5555; }
 
-    
     #empty-state {
-      text-align: center;
-      color: var(--muted);
-      font-family: 'DM Mono', monospace;
+      color: #666;
       font-size: 13px;
       padding: 40px;
       display: none;
     }
 
-    
     #toast {
       position: fixed;
       bottom: 30px;
       left: 50%;
       transform: translateX(-50%) translateY(80px);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      color: var(--text);
-      font-family: 'DM Mono', monospace;
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      color: #f0f0f0;
       font-size: 13px;
-      padding: 12px 20px;
-      border-radius: 10px;
+      padding: 10px 18px;
+      border-radius: 8px;
       transition: transform 0.3s ease;
       z-index: 100;
-      white-space: nowrap;
     }
 
     #toast.show { transform: translateX(-50%) translateY(0); }
@@ -281,75 +144,34 @@
 </head>
 <body>
 
-  <header>
-    <div class="logo">
-      <span class="logo-tag">🐳 docker demo</span>
-      <h1>Tablero de <span>Mensajes</span></h1>
-    </div>
-    <div id="status-pill">
-      <div id="status-dot"></div>
-      <span id="status-text">verificando api...</span>
-    </div>
-  </header>
+  <h1>Tablero de Mensajes</h1>
 
   <div class="compose">
-    <div class="compose-title">
-    <div class="compose-row">
-      <input id="author-input" type="text" placeholder="Tu nombre" maxlength="30"/>
-      <input id="text-input" type="text" placeholder="Escribe un mensaje..." maxlength="200"/>
-    </div>
-    <div style="display:flex;justify-content:flex-end">
-      <button class="send-btn" onclick="sendMessage()">Enviar →</button>
-    </div>
-  </div>
-
-  <div class="messages-header">
-    <span class="messages-label">
-    <span id="msg-count">0</span>
+    <input id="author-input" type="text" placeholder="Tu nombre" maxlength="30"/>
+    <input id="text-input" type="text" placeholder="Escribe un mensaje..." maxlength="200"/>
+    <button onclick="sendMessage()">Enviar</button>
   </div>
 
   <div id="message-list"></div>
-  <div id="empty-state">aún no hay mensajes. ¡sé el primero!</div>
-
+  <div id="empty-state">Sin mensajes</div>
   <div id="toast"></div>
 
   <script>
-    
-    
-    const API = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-      ? 'http://localhost:3001'
-      : 'http://api:3001';
-
-    
-    
     const API_URL = '/api';
-
-    async function checkHealth() {
-      try {
-        const res = await fetch(`${API_URL}/health`);
-        const data = await res.json();
-        document.getElementById('status-dot').className = 'online';
-        document.getElementById('status-text').textContent = `api activa · ${data.uptime}`;
-      } catch {
-        document.getElementById('status-dot').className = 'offline';
-        document.getElementById('status-text').textContent = 'api desconectada';
-      }
-    }
 
     async function loadMessages() {
       try {
         const res = await fetch(`${API_URL}/messages`);
         const data = await res.json();
         renderMessages(data.messages);
-      } catch (e) {
-        showToast('⚠️ No se pudo contactar la API');
+      } catch {
+        showToast('No se pudo contactar la API');
       }
     }
 
     function renderMessages(messages) {
       const list = document.getElementById('message-list');
       const empty = document.getElementById('empty-state');
-      document.getElementById('msg-count').textContent = messages.length;
 
       if (messages.length === 0) {
         list.innerHTML = '';
@@ -361,13 +183,13 @@
       list.innerHTML = messages.slice().reverse().map(m => `
         <div class="msg-card" id="msg-${m.id}">
           <div class="msg-body">
-            <div class="msg-meta">
+            <div>
               <span class="msg-author">${escapeHtml(m.author)}</span>
               <span class="msg-time">${formatTime(m.timestamp)}</span>
             </div>
             <div class="msg-text">${escapeHtml(m.text)}</div>
           </div>
-          <button class="delete-btn" onclick="deleteMessage(${m.id})" title="Eliminar">✕</button>
+          <button class="delete-btn" onclick="deleteMessage(${m.id})">x</button>
         </div>
       `).join('');
     }
@@ -375,7 +197,7 @@
     async function sendMessage() {
       const author = document.getElementById('author-input').value.trim();
       const text = document.getElementById('text-input').value.trim();
-      if (!author || !text) { showToast('Por favor completa ambos campos'); return; }
+      if (!author || !text) { showToast('Completa ambos campos'); return; }
 
       try {
         const res = await fetch(`${API_URL}/messages`, {
@@ -385,11 +207,10 @@
         });
         if (res.ok) {
           document.getElementById('text-input').value = '';
-          showToast('✓ ¡Mensaje enviado!');
           await loadMessages();
         }
       } catch {
-        showToast('⚠️ Error al enviar');
+        showToast('Error al enviar');
       }
     }
 
@@ -398,11 +219,10 @@
         await fetch(`${API_URL}/messages/${id}`, { method: 'DELETE' });
         await loadMessages();
       } catch {
-        showToast('⚠️ Error al eliminar');
+        showToast('Error al eliminar');
       }
     }
 
-    
     document.getElementById('text-input').addEventListener('keydown', e => {
       if (e.key === 'Enter') sendMessage();
     });
@@ -422,10 +242,7 @@
       setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    
-    checkHealth();
     loadMessages();
-    setInterval(checkHealth, 10000);
     setInterval(loadMessages, 5000);
   </script>
 </body>

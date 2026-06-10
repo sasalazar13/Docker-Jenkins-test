@@ -25,7 +25,7 @@ pipeline {
             }
         }
 
-        stage('Construir Imágenes Docker') {
+        stage('Construir Imagenes Docker') {
             steps {
                 sh 'docker compose build'
             }
@@ -35,10 +35,10 @@ pipeline {
 
     post {
         success {
-            echo '✅ Pipeline completado: todas las pruebas pasaron.'
+            echo 'Pipeline completado: todas las pruebas pasaron.'
         }
         failure {
-            echo '❌ Pipeline fallido: revisa los errores arriba.'
+            echo 'Pipeline fallido: revisa los errores arriba.'
         }
     }
 }
