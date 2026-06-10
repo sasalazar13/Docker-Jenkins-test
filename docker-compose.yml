@@ -21,7 +21,7 @@ services:
       - api
 
   jenkins:
-    image: jenkins/jenkins:lts
+    build: ./jenkins
     container_name: demo-jenkins
     restart: unless-stopped
     ports:
